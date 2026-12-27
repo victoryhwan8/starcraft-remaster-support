@@ -22,3 +22,6 @@ yarn-debug.log*
 yarn-error.log*
 !.vscode/extensions.json
 .dev.log
+
+# Claude Code 개인 설정
+.claude/settings.local.json

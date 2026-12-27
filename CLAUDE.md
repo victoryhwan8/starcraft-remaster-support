@@ -85,3 +85,11 @@ StarCraft: Remastered(이하 SC:R)를 **게임 외부에서** 보조하는 Windo
 - UI 문구와 주석은 한국어로 작성한다.
 - 앱 내 "정보" 화면과 README에 다음 문구를 유지한다:
   > 이 프로그램은 Blizzard Entertainment와 무관한 비공식 팬 도구입니다. StarCraft는 Blizzard Entertainment, Inc.의 상표입니다.
+
+## Claude Code 하네스 (`.claude/`)
+
+- **약관 가드 훅** (`hooks/tos-guard.mjs`, PreToolUse): 금지 API·의존성·게임 설치 폴더 쓰기가 포함된 Edit/Write/Bash를 자동 차단한다. 패턴은 `hooks/tos-patterns.mjs`, 수정 후 `node .claude/hooks/tos-guard.test.mjs`로 회귀 테스트한다. 차단되면 우회하지 말고 사용자에게 설명한다.
+- **세션 시작 훅** (`hooks/session-context.mjs`): `FEATURES.md` 요약 표를 컨텍스트에 넣는다.
+- **스킬**: `/feature` (기능 정의·상태 관리), `/verify` (약관 스캔 + 빌드 + cargo check/clippy/fmt), `/tos-check` (약관 검토)
+- **서브에이전트**: `tos-reviewer` — 변경분의 약관 준수 여부를 PASS/FAIL로 판정 (코드 수정 안 함)
+- 개인 설정은 `.claude/settings.local.json`에 둔다 (git 제외).
